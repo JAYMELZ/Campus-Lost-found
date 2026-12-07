@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind - Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN / REGISTER -->
+<div id="authPage" class="auth-container">
+  <div class="auth-box">
+    <h1>✦ CampusFind</h1>
+    <p class="subtitle">Campus Lost &amp; Found Management System</p>
+
+    <div id="loginForm">
+      <h2>Welcome Back!</h2>
+      <p>Login to your account</p>
+
+      <label for="loginEmail">Email Address</label>
+      <input id="loginEmail" type="email" placeholder="Enter email" autocomplete="username">
+
+      <label for="loginPassword">Password</label>
+      <div class="password-field">
+        <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+        <button type="button" class="toggle-password" aria-label="Show password" aria-pressed="false">
+          <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <label for="loginRole">Login As</label>
+      <select id="loginRole">
+        <option value="Student">Student</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <button id="loginBtn" class="primary" type="button">Login</button>
+
+      <p class="switch">
+        Don't have an account?
+        <a href="#" id="showRegisterLink">Register</a>
+      </p>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <h2>Create Account</h2>
+      <p>Student registration</p>
+
+      <label for="regName">Full Name</label>
+      <input id="regName" placeholder="Full name" autocomplete="name">
+
+      <label for="regStudentId">Student ID</label>
+      <input id="regStudentId" placeholder="Student ID">
+
+      <label for="regEmail">Email Address</label>
+      <input id="regEmail" type="email" placeholder="Email" autocomplete="email">
+
+      <label for="regPassword">Password</label>
+      <div class="password-field">
+        <input id="regPassword" type="password" placeholder="Create password (min. 6 characters)" autocomplete="new-password">
+        <button type="button" class="toggle-password" aria-label="Show password" aria-pressed="false">
+          <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <button id="registerBtn" class="primary" type="button">Register</button>
+
+      <p class="switch">
+        Already have an account?
+        <a href="#" id="showLoginLink">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SYSTEM -->
+<div id="app" class="hidden">
+
+  <aside class="sidebar">
+    <h2>✦ CampusFind</h2>
+    <p class="small">LOST &amp; FOUND SYSTEM</p>
+
+    <div class="user-info">
+      <div class="avatar">👤</div>
+      <h3 id="userName">User</h3>
+      <span id="userRole">Student</span>
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <button id="logoutBtn" class="logout" type="button">↪ Logout</button>
+  </aside>
+
+  <main class="main-content">
+    <header>
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p>Find it. Report it. Return it.</p>
+      </div>
+      <span class="online">● System Active</span>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+      <h2>Dashboard Overview</h2>
+
+      <div class="stats">
+        <div class="stat"><p>Total Items</p><h2 id="total">0</h2></div>
+        <div class="stat"><p>Lost Items</p><h2 id="lost">0</h2></div>
+        <div class="stat"><p>Found Items</p><h2 id="found">0</h2></div>
+        <div class="stat"><p>Claimed Items</p><h2 id="claimed">0</h2></div>
+      </div>
+
+      <div class="welcome-card">
+        <h2 id="welcomeTitle">Welcome to CampusFind!</h2>
+        <p id="welcomeText">Manage lost and found belongings inside your campus.</p>
+      </div>
+    </section>
+
+    <!-- REPORT ITEM -->
+    <section id="report" class="page hidden">
+      <h2>Report an Item</h2>
+
+      <form id="itemForm">
+        <label for="itemName">Item Name</label>
+        <input id="itemName" placeholder="Enter item name" required>
+
+        <label for="category">Category</label>
+        <select id="category" required>
+          <option value="">Select category</option>
+          <option>Electronics</option>
+          <option>School Supplies</option>
+          <option>Personal Belongings</option>
+          <option>Clothing</option>
+          <option>Others</option>
+        </select>
+
+        <label for="type">Report Type</label>
+        <select id="type" required>
+          <option value="Lost">Lost Item</option>
+          <option value="Found">Found Item</option>
+        </select>
+
+        <label for="location">Location</label>
+        <input id="location" placeholder="Where was it lost/found?" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="Describe the item..." required></textarea>
+
+        <!-- Shown only for Found items -->
+        <div id="photoGroup" class="hidden">
+          <label for="photo">Photo of the Found Item</label>
+          <input id="photo" type="file" accept="image/*">
+          <p class="hint">Upload a photo or take one with your camera so the owner can recognize it.</p>
+          <div id="photoPreview" class="photo-preview hidden">
+            <img id="photoPreviewImg" alt="Preview of the selected item photo">
+            <button type="button" id="removePhotoBtn" class="delete small-btn">Remove photo</button>
+          </div>
+        </div>
+
+        <button class="primary" type="submit">Submit Report</button>
+      </form>
+    </section>
+
+    <!-- ITEMS -->
+    <section id="items" class="page hidden">
+      <h2>Browse Items</h2>
+      <input id="search" placeholder="Search by name, category or location...">
+      <div id="itemList"></div>
+    </section>
+
+    <!-- MY REPORTS -->
+    <section id="myReports" class="page hidden">
+      <h2>My Reports</h2>
+      <div id="myReportList"></div>
+    </section>
+
+    <!-- CLAIM REQUESTS -->
+    <section id="claims" class="page hidden">
+      <h2>Claim Requests</h2>
+      <div id="claimList"></div>
+    </section>
+
+    <!-- USERS -->
+    <section id="users" class="page hidden">
+      <h2>Registered Students</h2>
+      <div id="userList"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
